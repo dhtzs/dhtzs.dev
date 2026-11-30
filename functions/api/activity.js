@@ -2,42 +2,7 @@ export async function onRequest(context) {
 
     const param_type = (new URL(context.request.url).searchParams.get("type") || "").toLowerCase().trim();
 
-    if (param_type == "insights") {
-
-        const headers = new Headers({
-            "User-Agent": "CloudflareWorker/1.0"
-        });
-
-        try {
-            let response = await fetch("https://api.lanyard.rest/v1/users/685173086022402060", {
-                method: "GET",
-                headers: headers
-            });
-            if (!response.ok) {
-                console.error(`Error fetching data from API: ${response.status} ${response.statusText}`);
-                return new Response("Error fetching data from API", { status: 500 });
-            }
-
-            response = await response.json();
-            if (!response.success) {
-                console.error("Error fetching data from API");
-                return new Response("Error fetching data from API", { status: 400 });
-            }
-
-            response = Object.fromEntries(Object.entries(response.data).filter(([_]) => !["kv", "discord_user", "discord_status", "active_on_discord_desktop", "active_on_discord_mobile", "active_on_discord_web"].includes(_)));
-
-            return new Response(JSON.stringify(response), {
-                headers: {
-                    "Content-Type": "application/json",
-                    "Cache-Control": "public, max-age=15"
-                }
-            });
-        } catch(e) {
-            console.error(e.message);
-            return new Response(`Error: ${e.message}`, { status: 500 });
-        }
-
-    } else if (param_type == "interactions") {
+    if (param_type == "interactions") {
 
         const headers = new Headers({
             "User-Agent": "CloudflareWorker/1.0"

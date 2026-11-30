@@ -1,6 +1,7 @@
 ---
 title: "How a single space turned an email invitation into RCE"
 description: "Escalating an SSTI in an email invitation feature to Node.js RCE and secret exposure by bypassing an unrelated URL filter with a single space."
+date: 2026-11-23
 draft: false
 ---
 
