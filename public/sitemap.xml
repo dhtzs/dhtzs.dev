@@ -2,22 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://dhtzs.dev/</loc>
+    <lastmod>2026-11-23T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+  </url><url>
+    <loc>https://dhtzs.dev/write-ups/how-a-single-space-turned-an-email-invitation-into-rce/</loc>
+    <lastmod>2026-11-23T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+  </url><url>
+    <loc>https://dhtzs.dev/write-ups/</loc>
+    <lastmod>2026-11-23T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+  </url><url>
     <loc>https://dhtzs.dev/about-me/</loc>
     <changefreq>weekly</changefreq>
   </url><url>
     <loc>https://dhtzs.dev/contact-me/</loc>
     <changefreq>weekly</changefreq>
   </url><url>
-    <loc>https://dhtzs.dev/</loc>
-    <changefreq>weekly</changefreq>
-  </url><url>
-    <loc>https://dhtzs.dev/write-ups/1/</loc>
-    <changefreq>weekly</changefreq>
-  </url><url>
     <loc>https://dhtzs.dev/search/</loc>
-    <changefreq>weekly</changefreq>
-  </url><url>
-    <loc>https://dhtzs.dev/write-ups/</loc>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>

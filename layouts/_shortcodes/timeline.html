@@ -1,0 +1,14 @@
+<ol class="timeline">
+    {{- range split .Inner "\n" -}}
+        {{- if . -}}
+            {{- $parts := split . " | " -}}
+            {{- if ne (len $parts) 2 -}}
+                {{- errorf "timeline shortcode: expected 'date | text', got %q in %s" . $.Position -}}
+            {{- end -}}
+            <li class="timeline-item">
+                <time>{{ index $parts 0 }}</time>
+                <p>{{ index $parts 1 | $.Page.RenderString }}</p>
+            </li>
+        {{- end -}}
+    {{- end -}}
+</ol>
