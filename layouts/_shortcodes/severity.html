@@ -1,0 +1,6 @@
+{{- $level := lower (.Get 0) -}}
+{{- $allowed := slice "critical" "high" "medium" "low" "info" -}}
+{{- if not (in $allowed $level) -}}
+    {{- errorf "severity shortcode: unknown severity %q in %s" $level .Position -}}
+{{- end -}}
+<strong class="severity-{{ $level }}">{{ .Get 1 | default (title $level) }}</strong>

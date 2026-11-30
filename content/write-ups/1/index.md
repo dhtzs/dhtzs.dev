@@ -1,6 +1,7 @@
 ---
 title: "How a single space turned an email invitation into RCE"
 description: "Escalating an SSTI in an email invitation feature to Node.js RCE and secret exposure by bypassing an unrelated URL filter with a single space."
+date: 2026-11-23
 draft: false
 ---
 
@@ -112,6 +113,6 @@ Thanks for reading! If you have any thoughts, questions, or similar stories to s
 
 ## Disclosure timeline
 
-- **2022-09-29:** Vulnerability reported
-- **2022-10-02:** Triaged as **Critical (CVSS 10.0)**
-- **2022-10-03:** Resolved & bounty awarded
+- **29 Sep 2022** — Vulnerability reported
+- **02 Oct 2022** — Triaged as {{< severity critical >}}
+- **03 Oct 2022** — Resolved & bounty awarded

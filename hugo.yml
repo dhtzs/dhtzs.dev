@@ -44,7 +44,7 @@ params:
   keywords: ["Dimitris Chatzis", "portfolio"]
   images: ["images/logo.png"]
   defaultTheme: auto
-  DateFormat: "October 30, 2001"
+  DateFormat: "Jan 2, 2006"
   ShareButtons: ["x", "linkedin", "whatsapp", "telegram", "ycombinator"]
   ShowShareButtons: true
   ShowReadingTime: true
@@ -150,6 +150,10 @@ outputs:
   home:
     - HTML
     - JSON
+
+permalinks:
+  page:
+    write-ups: /write-ups/:slug/
 
 languages:
   en:
