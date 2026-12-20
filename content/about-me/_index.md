@@ -23,6 +23,6 @@ You can explore my past submissions, overall stats, and impact on [HackerOne](ht
 When it comes to security research, I believe in taking a methodical and data-driven approach. I rely on a combination of manual testing, automated scanning, and targeted research to identify vulnerabilities, and I'm always looking for new tools and techniques to improve my process. I have a particular expertise in reconnaissance, and __I'm constantly studying new attack vectors and exploitation techniques to stay ahead of the curve.__
 
 ## Activity
-Get a live overview of my digital world. From the music fueling my creativity and the active sessions driving my workflow to visualizations of my daily mouse, scrolling, and typing patterns, this section offers a real-time snapshot of my day-to-day engagement with technology.
+Get a glimpse into my digital world. From the music fueling my creativity and the active sessions driving my workflow to my latest resolved vulnerability reports, this section captures both what's shaping my day and my recent security research.
 
 {{< activity >}}

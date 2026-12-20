@@ -59,6 +59,10 @@
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
             const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
                 target.scrollIntoView({
                     behavior: "smooth"

@@ -41,7 +41,6 @@ params:
   footer:
     hideCopyright: false
   author: "Dimitris Chatzis"
-  keywords: ["Dimitris Chatzis", "portfolio"]
   images: ["images/logo.png"]
   defaultTheme: auto
   DateFormat: "Jan 2, 2006"
@@ -95,9 +94,7 @@ params:
     favicon16x16: "favicons/favicon-16x16.png"
     favicon32x32: "favicons/favicon-32x32.png"
     apple_touch_icon: "favicons/favicon-180x180.png"
-    safari_pinned_tab: "favicons/favicon.svg"
     theme_color: "#1D1E20"
-    msapplication_TileColor: "#1D1E20"
   profileMode:
     enabled: true
     title: "Dimitris Chatzis"

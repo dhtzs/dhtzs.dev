@@ -2,11 +2,9 @@
 <html lang="en" dir="auto" data-theme="auto">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index, follow" />
     <title>404 Page not found | dhtzs.dev</title>
-    <meta name="keywords" content="" />
     <meta name="description" content="Explore my persona — A full-stack developer and security researcher on a digital journey." />
     <meta name="author" content="Dimitris Chatzis" />
     <link rel="canonical" href="https://dhtzs.dev/404.html" />
@@ -18,9 +16,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="https://dhtzs.dev/favicons/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="https://dhtzs.dev/favicons/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="https://dhtzs.dev/favicons/favicon-180x180.png" />
-    <link rel="mask-icon" href="https://dhtzs.dev/favicons/favicon.svg" />
     <meta name="theme-color" content="#1D1E20" />
-    <meta name="msapplication-TileColor" content="#1D1E20" />
     <link rel="alternate" hreflang="en" href="https://dhtzs.dev/404.html" />
     <link rel="manifest" href="/manifest.json" />
 
@@ -199,6 +195,10 @@
               e.preventDefault();
               var id = this.getAttribute("href").substr(1);
               const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+              if (!target) {
+                  return;
+              }
+              e.preventDefault();
               if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
                   target.scrollIntoView({
                       behavior: "smooth"

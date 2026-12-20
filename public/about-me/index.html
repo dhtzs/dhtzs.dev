@@ -2,11 +2,9 @@
 <html lang="en" dir="auto" data-theme="auto">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index, follow" />
     <title>About me | dhtzs.dev</title>
-    <meta name="keywords" content="about me" />
     <meta name="description" content="Discover about me — Explore my cybersecurity journey, methodical approach, and impactful contributions in the dynamic realm of ethical hacking." />
     <meta name="author" content="Dimitris Chatzis" />
     <link rel="canonical" href="https://dhtzs.dev/about-me/" />
@@ -18,9 +16,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="https://dhtzs.dev/favicons/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="https://dhtzs.dev/favicons/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="https://dhtzs.dev/favicons/favicon-180x180.png" />
-    <link rel="mask-icon" href="https://dhtzs.dev/favicons/favicon.svg" />
     <meta name="theme-color" content="#1D1E20" />
-    <meta name="msapplication-TileColor" content="#1D1E20" />
     <link rel="alternate" hreflang="en" href="https://dhtzs.dev/about-me/" />
     <link rel="manifest" href="/manifest.json" />
 
@@ -182,7 +178,7 @@
           <h2 id="methodology">Methodology</h2>
           <p>When it comes to security research, I believe in taking a methodical and data-driven approach. I rely on a combination of manual testing, automated scanning, and targeted research to identify vulnerabilities, and I&rsquo;m always looking for new tools and techniques to improve my process. I have a particular expertise in reconnaissance, and <strong>I&rsquo;m constantly studying new attack vectors and exploitation techniques to stay ahead of the curve.</strong></p>
           <h2 id="activity">Activity</h2>
-          <p>Get a live overview of my digital world. From the music fueling my creativity and the active sessions driving my workflow to visualizations of my daily mouse, scrolling, and typing patterns, this section offers a real-time snapshot of my day-to-day engagement with technology.</p>
+          <p>Get a glimpse into my digital world. From the music fueling my creativity and the active sessions driving my workflow to my latest resolved vulnerability reports, this section captures both what&rsquo;s shaping my day and my recent security research.</p>
           <div class="insights-widgets">
             <div class="insights-widget-container" data-widget="spotify">
               <div class="insights-widget-icon">
@@ -199,9 +195,9 @@
                 <a class="insights-widget-title" href="/" target="_blank" rel="noopener noreferrer">No active playback</a>
                 <p class="insights-widget-subtitle">&mdash;</p>
                 <div class="insights-widget-progress" data-progress-row>
-                  <span class="insights-widget-time" data-elapsed>0:00</span>
+                  <small class="insights-widget-time" data-elapsed>0:00</small>
                   <div class="insights-widget-bar"><div class="insights-widget-bar-fill" data-bar-fill></div></div>
-                  <span class="insights-widget-time" data-duration>0:00</span>
+                  <small class="insights-widget-time" data-duration>0:00</small>
                 </div>
               </div>
             </div>
@@ -218,508 +214,426 @@
                 <a class="insights-widget-title" href="/" target="_blank" rel="noopener noreferrer">No active session</a>
                 <p class="insights-widget-subtitle">&mdash;</p>
                 <div class="insights-widget-progress" data-progress-row>
-                  <span class="insights-widget-time" data-elapsed>0:00</span>
+                  <small class="insights-widget-time" data-elapsed>0:00</small>
                   <div class="insights-widget-bar"><div class="insights-widget-bar-fill" data-bar-fill></div></div>
-                  <span class="insights-widget-time" data-duration>0:00</span>
+                  <small class="insights-widget-time" data-duration>0:00</small>
                 </div>
-                <p class="insights-widget-elapsed" data-elapsed-only></p>
+                <small class="insights-widget-elapsed" data-elapsed-only></small>
               </div>
+            </div>
+            <script>
+              (function() {
+                  function getWidget(name) {
+                      var root = document.querySelector(`[data-widget="${name}"]`);
+                      var iconLink = root.querySelector(".insights-widget-icon a");
+                      var img = root.querySelector(".insights-widget-icon img");
+                      return {
+                          iconLink: iconLink,
+                          img: img,
+                          svg: root.querySelector(".insights-widget-icon svg"),
+                          title: root.querySelector(".insights-widget-title"),
+                          subtitle: root.querySelector(".insights-widget-subtitle"),
+                          progressRow: root.querySelector("[data-progress-row]"),
+                          elapsed: root.querySelector("[data-elapsed]"),
+                          barFill: root.querySelector("[data-bar-fill]"),
+                          duration: root.querySelector("[data-duration]"),
+                          elapsedOnly: root.querySelector("[data-elapsed-only]"),
+                          defaultAlt: img.alt,
+                          defaultLinkLabel: iconLink.getAttribute("aria-label")
+                      };
+                  }
+
+                  var spotifyWidget = getWidget("spotify");
+                  var activityWidget = getWidget("activity");
+
+                  var state = {
+                      spotifyKey: null,
+                      spotifyTimestamps: null,
+                      activityKey: null,
+                      activityTimestamps: null
+                  };
+
+                  function setIcon(widget, src, alt) {
+                      if (src) {
+                          widget.img.alt = alt || widget.defaultAlt;
+                          if (widget.img.src === src && widget.img.complete && widget.img.naturalWidth > 0) {
+                              widget.img.style.display = "block";
+                              widget.svg.style.display = "none";
+                              return;
+                          }
+                          widget.img.onload = function() {
+                              widget.img.style.display = "block";
+                              widget.svg.style.display = "none";
+                          };
+                          widget.img.onerror = function() {
+                              setIcon(widget, null);
+                          };
+                          widget.img.src = src;
+                      } else {
+                          widget.img.onload = null;
+                          widget.img.onerror = null;
+                          widget.img.src = "data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+                          widget.img.alt = widget.defaultAlt;
+                          widget.img.style.display = "none";
+                          widget.svg.style.display = "block";
+                      }
+                  }
+
+                  function setLinks(widget, url, label) {
+                      if (url) {
+                          widget.title.href = url;
+                          widget.title.style.pointerEvents = "auto";
+                          widget.iconLink.href = url;
+                          widget.iconLink.style.pointerEvents = "auto";
+                          widget.iconLink.setAttribute("aria-label", label || widget.defaultLinkLabel);
+                      } else {
+                          widget.title.href = "/";
+                          widget.title.style.pointerEvents = "none";
+                          widget.iconLink.href = "/";
+                          widget.iconLink.style.pointerEvents = "none";
+                          widget.iconLink.setAttribute("aria-label", widget.defaultLinkLabel);
+                      }
+                  }
+
+                  function formatTime(ms) {
+                      var totalSeconds = Math.max(0, Math.floor(ms / 1000));
+                      var hours = Math.floor(totalSeconds / 3600);
+                      var minutes = Math.floor((totalSeconds % 3600) / 60);
+                      var seconds = totalSeconds % 60;
+                      var pad = function(n) { return n < 10 ? `0${n}` : `${n}`; };
+                      return hours > 0 ? `${hours}:${pad(minutes)}:${pad(seconds)}` : `${minutes}:${pad(seconds)}`;
+                  }
+
+                  function updateWidgetTimestamps(widget, timestamps, snap) {
+                      if (timestamps && typeof timestamps.start === "number" && typeof timestamps.end === "number" && timestamps.end > timestamps.start) {
+                          var duration = timestamps.end - timestamps.start;
+                          var elapsed = Math.min(Math.max(Date.now() - timestamps.start, 0), duration);
+                          var progress = (elapsed / duration) * 100;
+
+                          widget.elapsed.textContent = formatTime(elapsed);
+                          widget.duration.textContent = formatTime(duration);
+                          if (snap) {
+                              widget.barFill.style.transition = "none";
+                              widget.barFill.style.width = `${progress}%`;
+                              void widget.barFill.offsetWidth;
+                              widget.barFill.style.transition = "";
+                          } else {
+                              widget.barFill.style.width = `${progress}%`;
+                          }
+                          widget.progressRow.classList.add("is-active");
+                          if (widget.elapsedOnly) {
+                              widget.elapsedOnly.classList.remove("is-active");
+                          }
+                          return true;
+                      }
+
+                      widget.progressRow.classList.remove("is-active");
+
+                      if (widget.elapsedOnly && timestamps) {
+                          if (typeof timestamps.start === "number") {
+                              widget.elapsedOnly.textContent = `${formatTime(Date.now() - timestamps.start)} elapsed`;
+                              widget.elapsedOnly.classList.add("is-active");
+                              return true;
+                          }
+                          if (typeof timestamps.end === "number") {
+                              widget.elapsedOnly.textContent = `${formatTime(timestamps.end - Date.now())} left`;
+                              widget.elapsedOnly.classList.add("is-active");
+                              return true;
+                          }
+                      }
+
+                      if (widget.elapsedOnly) {
+                          widget.elapsedOnly.textContent = "";
+                          widget.elapsedOnly.classList.remove("is-active");
+                      }
+                      return false;
+                  }
+
+                  function resolveActivityImage(activity) {
+                      var assets = activity.assets;
+                      if (!assets) {
+                          return null;
+                      }
+                      if (assets.large_image?.startsWith("twitch:")) {
+                          return `https://static-cdn.jtvnw.net/previews-ttv/live_user_${assets.large_image.split(":")[1]}-640x640.jpg`;
+                      }
+                      if (assets.large_image?.startsWith("mp:external")) {
+                          return assets.large_image.replace(/^mp:external\/?/, "https://media.discordapp.net/external/");
+                      }
+                      var assetId = assets.small_image ?? assets.large_image;
+                      if (assetId && activity.application_id) {
+                          return `https://cdn.discordapp.com/app-assets/${activity.application_id}/${assetId}.png`;
+                      }
+                      return null;
+                  }
+
+                  var tickTimer = null;
+
+                  function tickTimestamps(snap) {
+                      var spotifyActive = updateWidgetTimestamps(spotifyWidget, state.spotifyTimestamps, snap);
+                      var activityActive = updateWidgetTimestamps(activityWidget, state.activityTimestamps, snap);
+                      if (!spotifyActive && !activityActive) {
+                          stopTicker();
+                      }
+                  }
+
+                  function startTicker() {
+                      if (tickTimer || document.hidden) {
+                          return;
+                      }
+                      if (state.spotifyTimestamps || state.activityTimestamps) {
+                          tickTimer = setInterval(function() {
+                              tickTimestamps(false);
+                          }, 1000);
+                      }
+                  }
+
+                  function stopTicker() {
+                      if (tickTimer) {
+                          clearInterval(tickTimer);
+                          tickTimer = null;
+                      }
+                  }
+
+                  function renderPresence(data) {
+                      var spotify = data?.listening_to_spotify ? data.spotify : null;
+                      if (spotify) {
+                          var spotifyKey = `${spotify.track_id}:${spotify.timestamps?.start ?? ""}:${spotify.timestamps?.end ?? ""}`;
+                          var spotifyChanged = state.spotifyKey !== spotifyKey;
+                          if (spotifyChanged) {
+                              var trackUrl = spotify.track_id ? `https://open.spotify.com/track/${spotify.track_id}` : null;
+                              var spotifyArtworkLabel = spotify.album || spotify.song;
+                              var spotifyArtworkAlt = spotifyArtworkLabel ? `${spotifyArtworkLabel} artwork` : spotifyWidget.defaultAlt;
+                              var spotifyLinkLabel = spotify.song ? `Open ${spotify.song} on Spotify` : spotifyWidget.defaultLinkLabel;
+                              spotifyWidget.title.textContent = spotify.song || "Unknown track";
+                              spotifyWidget.subtitle.textContent = spotify.artist ? spotify.artist.replaceAll(";", ",") : "\u2014";
+                              setLinks(spotifyWidget, trackUrl, spotifyLinkLabel);
+                              setIcon(spotifyWidget, spotify.album_art_url || null, spotifyArtworkAlt);
+                              state.spotifyKey = spotifyKey;
+                              state.spotifyTimestamps = spotify.timestamps || null;
+                              updateWidgetTimestamps(spotifyWidget, state.spotifyTimestamps, true);
+                          }
+                      } else if (state.spotifyKey !== null) {
+                          spotifyWidget.title.textContent = "No active playback";
+                          spotifyWidget.subtitle.textContent = "\u2014";
+                          setLinks(spotifyWidget, null);
+                          setIcon(spotifyWidget, null);
+                          state.spotifyKey = null;
+                          state.spotifyTimestamps = null;
+                          updateWidgetTimestamps(spotifyWidget, null, true);
+                      }
+
+                      var activities = (data?.activities || []).filter(function(activity) {
+                          return activity.name !== "Spotify" && activity.type !== 4;
+                      });
+                      if (activities.length > 0) {
+                          var activity = activities[0];
+                          var verb = ["Playing", "Streaming on", "Listening to", "Watching", "", "Competing in"][activity.type] || "";
+                          var titleText = verb ? `${verb} ${activity.name}` : activity.name;
+                          var subtitleText = [activity.details, activity.state].filter(Boolean).join(" \u2014 ") || "\u2014";
+                          var imageUrl = resolveActivityImage(activity);
+                          var activityArtworkLabel = activity.assets?.large_text || activity.name;
+                          var activityArtworkAlt = activityArtworkLabel ? `${activityArtworkLabel} artwork` : activityWidget.defaultAlt;
+                          var activityLinkLabel = activity.name ? `Open ${activity.name}` : activityWidget.defaultLinkLabel;
+                          var activityKey = `${titleText}:${subtitleText}:${activity.url ?? ""}:${imageUrl ?? ""}:${activityArtworkAlt}:${activity.timestamps?.start ?? ""}:${activity.timestamps?.end ?? ""}`;
+                          if (state.activityKey !== activityKey) {
+                              activityWidget.title.textContent = titleText;
+                              activityWidget.subtitle.textContent = subtitleText;
+                              setLinks(activityWidget, activity.url || null, activityLinkLabel);
+                              setIcon(activityWidget, imageUrl, activityArtworkAlt);
+                              state.activityKey = activityKey;
+                              state.activityTimestamps = activity.timestamps || null;
+                              updateWidgetTimestamps(activityWidget, state.activityTimestamps, true);
+                          }
+                      } else if (state.activityKey !== null) {
+                          activityWidget.title.textContent = "No active session";
+                          activityWidget.subtitle.textContent = "\u2014";
+                          setLinks(activityWidget, null);
+                          setIcon(activityWidget, null);
+                          state.activityKey = null;
+                          state.activityTimestamps = null;
+                          updateWidgetTimestamps(activityWidget, null, true);
+                      }
+
+                      if (state.spotifyTimestamps || state.activityTimestamps) {
+                          startTicker();
+                      } else {
+                          stopTicker();
+                      }
+                  }
+
+                  var ws = null;
+                  var heartbeatTimer = null;
+                  var reconnectTimer = null;
+                  var reconnectAttempts = 0;
+                  var isUnloading = false;
+
+                  function clearHeartbeat() {
+                      if (heartbeatTimer) {
+                          clearInterval(heartbeatTimer);
+                          heartbeatTimer = null;
+                      }
+                  }
+
+                  function clearReconnect() {
+                      if (reconnectTimer) {
+                          clearTimeout(reconnectTimer);
+                          reconnectTimer = null;
+                      }
+                  }
+
+                  function connect() {
+                      if (isUnloading) {
+                          return;
+                      }
+                      clearReconnect();
+                      if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+                          return;
+                      }
+                      ws = new WebSocket("wss://api.lanyard.rest/socket");
+
+                      ws.onmessage = function(event) {
+                          var payload;
+                          try {
+                              payload = JSON.parse(event.data);
+                          } catch {
+                              return;
+                          }
+
+                          if (payload.op === 1) {
+                              clearHeartbeat();
+                              ws.send(JSON.stringify({
+                                  op: 2,
+                                  d: { subscribe_to_id: "685173086022402060" }
+                              }));
+                              heartbeatTimer = setInterval(function() {
+                                  if (ws && ws.readyState === WebSocket.OPEN) {
+                                      ws.send(JSON.stringify({ op: 3 }));
+                                  }
+                              }, payload.d.heartbeat_interval);
+                          } else if (payload.op === 0 && (payload.t === "INIT_STATE" || payload.t === "PRESENCE_UPDATE")) {
+                              reconnectAttempts = 0;
+                              renderPresence(payload.d);
+                          }
+                      };
+
+                      ws.onerror = function() {
+                          if (ws) {
+                              ws.close();
+                          }
+                      };
+
+                      ws.onclose = function() {
+                          clearHeartbeat();
+                          ws = null;
+                          if (!isUnloading) {
+                              var delay = Math.min(1000 * Math.pow(2, reconnectAttempts), 30000);
+                              reconnectAttempts++;
+                              reconnectTimer = setTimeout(connect, delay);
+                          }
+                      };
+                  }
+
+                  document.addEventListener("visibilitychange", function() {
+                      if (document.hidden) {
+                          stopTicker();
+                      } else {
+                          tickTimestamps(true);
+                          startTicker();
+                          if (!ws) {
+                              connect();
+                          }
+                      }
+                  });
+
+                  window.addEventListener("pageshow", function(event) {
+                      if (event.persisted) {
+                          isUnloading = false;
+                          connect();
+                          tickTimestamps(true);
+                          startTicker();
+                      }
+                  });
+
+                  window.addEventListener("pagehide", function() {
+                      isUnloading = true;
+                      stopTicker();
+                      clearHeartbeat();
+                      clearReconnect();
+                      if (ws) {
+                          ws.close();
+                      }
+                  });
+
+                  connect();
+              })();
+            </script>
+          </div>
+          <div class="reports">
+            <header>
+              <span>Vulnerability reports</span>
+              <small>Showing latest 5</small>
+            </header>
+            <div>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Weakness</th>
+                    <th scope="col">Severity</th>
+                    <th scope="col">Reported</th>
+                    <th scope="col">Resolved</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="4">Loading reports&hellip;</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
           <script>
-            (function() {
-                function getWidget(name) {
-                    var root = document.querySelector(`[data-widget="${name}"]`);
-                    var iconLink = root.querySelector(".insights-widget-icon a");
-                    var img = root.querySelector(".insights-widget-icon img");
-                    return {
-                        iconLink: iconLink,
-                        img: img,
-                        svg: root.querySelector(".insights-widget-icon svg"),
-                        title: root.querySelector(".insights-widget-title"),
-                        subtitle: root.querySelector(".insights-widget-subtitle"),
-                        progressRow: root.querySelector("[data-progress-row]"),
-                        elapsed: root.querySelector("[data-elapsed]"),
-                        barFill: root.querySelector("[data-bar-fill]"),
-                        duration: root.querySelector("[data-duration]"),
-                        elapsedOnly: root.querySelector("[data-elapsed-only]"),
-                        defaultAlt: img.alt,
-                        defaultLinkLabel: iconLink.getAttribute("aria-label")
-                    };
-                }
+            (async function() {
+                const tbody = document.querySelector(".reports tbody");
 
-                var spotifyWidget = getWidget("spotify");
-                var activityWidget = getWidget("activity");
-
-                var state = {
-                    spotifyKey: null,
-                    spotifyTimestamps: null,
-                    activityKey: null,
-                    activityTimestamps: null
-                };
-
-                function setIcon(widget, src, alt) {
-                    if (src) {
-                        widget.img.alt = alt || widget.defaultAlt;
-                        if (widget.img.src === src && widget.img.complete && widget.img.naturalWidth > 0) {
-                            widget.img.style.display = "block";
-                            widget.svg.style.display = "none";
-                            return;
-                        }
-                        widget.img.onload = function() {
-                            widget.img.style.display = "block";
-                            widget.svg.style.display = "none";
-                        };
-                        widget.img.onerror = function() {
-                            setIcon(widget, null);
-                        };
-                        widget.img.src = src;
-                    } else {
-                        widget.img.onload = null;
-                        widget.img.onerror = null;
-                        widget.img.src = "data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
-                        widget.img.alt = widget.defaultAlt;
-                        widget.img.style.display = "none";
-                        widget.svg.style.display = "block";
-                    }
-                }
-
-                function setLinks(widget, url, label) {
-                    if (url) {
-                        widget.title.href = url;
-                        widget.title.style.pointerEvents = "auto";
-                        widget.iconLink.href = url;
-                        widget.iconLink.style.pointerEvents = "auto";
-                        widget.iconLink.setAttribute("aria-label", label || widget.defaultLinkLabel);
-                    } else {
-                        widget.title.href = "/";
-                        widget.title.style.pointerEvents = "none";
-                        widget.iconLink.href = "/";
-                        widget.iconLink.style.pointerEvents = "none";
-                        widget.iconLink.setAttribute("aria-label", widget.defaultLinkLabel);
-                    }
-                }
-
-                function formatTime(ms) {
-                    var totalSeconds = Math.max(0, Math.floor(ms / 1000));
-                    var hours = Math.floor(totalSeconds / 3600);
-                    var minutes = Math.floor((totalSeconds % 3600) / 60);
-                    var seconds = totalSeconds % 60;
-                    var pad = function(n) { return n < 10 ? `0${n}` : `${n}`; };
-                    return hours > 0 ? `${hours}:${pad(minutes)}:${pad(seconds)}` : `${minutes}:${pad(seconds)}`;
-                }
-
-                function updateWidgetTimestamps(widget, timestamps, snap) {
-                    if (timestamps && typeof timestamps.start === "number" && typeof timestamps.end === "number" && timestamps.end > timestamps.start) {
-                        var duration = timestamps.end - timestamps.start;
-                        var elapsed = Math.min(Math.max(Date.now() - timestamps.start, 0), duration);
-                        var progress = (elapsed / duration) * 100;
-
-                        widget.elapsed.textContent = formatTime(elapsed);
-                        widget.duration.textContent = formatTime(duration);
-                        if (snap) {
-                            widget.barFill.style.transition = "none";
-                            widget.barFill.style.width = `${progress}%`;
-                            void widget.barFill.offsetWidth;
-                            widget.barFill.style.transition = "";
-                        } else {
-                            widget.barFill.style.width = `${progress}%`;
-                        }
-                        widget.progressRow.classList.add("is-active");
-                        if (widget.elapsedOnly) {
-                            widget.elapsedOnly.classList.remove("is-active");
-                        }
-                        return true;
-                    }
-
-                    widget.progressRow.classList.remove("is-active");
-
-                    if (widget.elapsedOnly && timestamps) {
-                        if (typeof timestamps.start === "number") {
-                            widget.elapsedOnly.textContent = `${formatTime(Date.now() - timestamps.start)} elapsed`;
-                            widget.elapsedOnly.classList.add("is-active");
-                            return true;
-                        }
-                        if (typeof timestamps.end === "number") {
-                            widget.elapsedOnly.textContent = `${formatTime(timestamps.end - Date.now())} left`;
-                            widget.elapsedOnly.classList.add("is-active");
-                            return true;
-                        }
-                    }
-
-                    if (widget.elapsedOnly) {
-                        widget.elapsedOnly.textContent = "";
-                        widget.elapsedOnly.classList.remove("is-active");
-                    }
-                    return false;
-                }
-
-                function resolveActivityImage(activity) {
-                    var assets = activity.assets;
-                    if (!assets) {
-                        return null;
-                    }
-                    if (assets.large_image?.startsWith("twitch:")) {
-                        return `https://static-cdn.jtvnw.net/previews-ttv/live_user_${assets.large_image.split(":")[1]}-640x640.jpg`;
-                    }
-                    if (assets.large_image?.startsWith("mp:external")) {
-                        return assets.large_image.replace(/^mp:external\/?/, "https://media.discordapp.net/external/");
-                    }
-                    var assetId = assets.small_image ?? assets.large_image;
-                    if (assetId && activity.application_id) {
-                        return `https://cdn.discordapp.com/app-assets/${activity.application_id}/${assetId}.png`;
-                    }
-                    return null;
-                }
-
-                var tickTimer = null;
-
-                function tickTimestamps(snap) {
-                    var spotifyActive = updateWidgetTimestamps(spotifyWidget, state.spotifyTimestamps, snap);
-                    var activityActive = updateWidgetTimestamps(activityWidget, state.activityTimestamps, snap);
-                    if (!spotifyActive && !activityActive) {
-                        stopTicker();
-                    }
-                }
-
-                function startTicker() {
-                    if (tickTimer || document.hidden) {
-                        return;
-                    }
-                    if (state.spotifyTimestamps || state.activityTimestamps) {
-                        tickTimer = setInterval(function() {
-                            tickTimestamps(false);
-                        }, 1000);
-                    }
-                }
-
-                function stopTicker() {
-                    if (tickTimer) {
-                        clearInterval(tickTimer);
-                        tickTimer = null;
-                    }
-                }
-
-                function renderPresence(data) {
-                    var spotify = data?.listening_to_spotify ? data.spotify : null;
-                    if (spotify) {
-                        var spotifyKey = `${spotify.track_id}:${spotify.timestamps?.start ?? ""}:${spotify.timestamps?.end ?? ""}`;
-                        var spotifyChanged = state.spotifyKey !== spotifyKey;
-                        if (spotifyChanged) {
-                            var trackUrl = spotify.track_id ? `https://open.spotify.com/track/${spotify.track_id}` : null;
-                            var spotifyArtworkLabel = spotify.album || spotify.song;
-                            var spotifyArtworkAlt = spotifyArtworkLabel ? `${spotifyArtworkLabel} artwork` : spotifyWidget.defaultAlt;
-                            var spotifyLinkLabel = spotify.song ? `Open ${spotify.song} on Spotify` : spotifyWidget.defaultLinkLabel;
-                            spotifyWidget.title.textContent = spotify.song || "Unknown track";
-                            spotifyWidget.subtitle.textContent = spotify.artist ? spotify.artist.replaceAll(";", ",") : "\u2014";
-                            setLinks(spotifyWidget, trackUrl, spotifyLinkLabel);
-                            setIcon(spotifyWidget, spotify.album_art_url || null, spotifyArtworkAlt);
-                            state.spotifyKey = spotifyKey;
-                            state.spotifyTimestamps = spotify.timestamps || null;
-                            updateWidgetTimestamps(spotifyWidget, state.spotifyTimestamps, true);
-                        }
-                    } else if (state.spotifyKey !== null) {
-                        spotifyWidget.title.textContent = "No active playback";
-                        spotifyWidget.subtitle.textContent = "\u2014";
-                        setLinks(spotifyWidget, null);
-                        setIcon(spotifyWidget, null);
-                        state.spotifyKey = null;
-                        state.spotifyTimestamps = null;
-                        updateWidgetTimestamps(spotifyWidget, null, true);
-                    }
-
-                    var activities = (data?.activities || []).filter(function(activity) {
-                        return activity.name !== "Spotify" && activity.type !== 4;
-                    });
-                    if (activities.length > 0) {
-                        var activity = activities[0];
-                        var verb = ["Playing", "Streaming on", "Listening to", "Watching", "", "Competing in"][activity.type] || "";
-                        var titleText = verb ? `${verb} ${activity.name}` : activity.name;
-                        var subtitleText = [activity.details, activity.state].filter(Boolean).join(" \u2014 ") || "\u2014";
-                        var imageUrl = resolveActivityImage(activity);
-                        var activityArtworkLabel = activity.assets?.large_text || activity.name;
-                        var activityArtworkAlt = activityArtworkLabel ? `${activityArtworkLabel} artwork` : activityWidget.defaultAlt;
-                        var activityLinkLabel = activity.name ? `Open ${activity.name}` : activityWidget.defaultLinkLabel;
-                        var activityKey = `${titleText}:${subtitleText}:${activity.url ?? ""}:${imageUrl ?? ""}:${activityArtworkAlt}:${activity.timestamps?.start ?? ""}:${activity.timestamps?.end ?? ""}`;
-                        if (state.activityKey !== activityKey) {
-                            activityWidget.title.textContent = titleText;
-                            activityWidget.subtitle.textContent = subtitleText;
-                            setLinks(activityWidget, activity.url || null, activityLinkLabel);
-                            setIcon(activityWidget, imageUrl, activityArtworkAlt);
-                            state.activityKey = activityKey;
-                            state.activityTimestamps = activity.timestamps || null;
-                            updateWidgetTimestamps(activityWidget, state.activityTimestamps, true);
-                        }
-                    } else if (state.activityKey !== null) {
-                        activityWidget.title.textContent = "No active session";
-                        activityWidget.subtitle.textContent = "\u2014";
-                        setLinks(activityWidget, null);
-                        setIcon(activityWidget, null);
-                        state.activityKey = null;
-                        state.activityTimestamps = null;
-                        updateWidgetTimestamps(activityWidget, null, true);
-                    }
-
-                    if (state.spotifyTimestamps || state.activityTimestamps) {
-                        startTicker();
-                    } else {
-                        stopTicker();
-                    }
-                }
-
-                var ws = null;
-                var heartbeatTimer = null;
-                var reconnectTimer = null;
-                var reconnectAttempts = 0;
-                var isUnloading = false;
-
-                function clearHeartbeat() {
-                    if (heartbeatTimer) {
-                        clearInterval(heartbeatTimer);
-                        heartbeatTimer = null;
-                    }
-                }
-
-                function clearReconnect() {
-                    if (reconnectTimer) {
-                        clearTimeout(reconnectTimer);
-                        reconnectTimer = null;
-                    }
-                }
-
-                function connect() {
-                    if (isUnloading) {
-                        return;
-                    }
-                    clearReconnect();
-                    if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
-                        return;
-                    }
-                    ws = new WebSocket("wss://api.lanyard.rest/socket");
-
-                    ws.onmessage = function(event) {
-                        var payload;
-                        try {
-                            payload = JSON.parse(event.data);
-                        } catch {
-                            return;
-                        }
-
-                        if (payload.op === 1) {
-                            clearHeartbeat();
-                            ws.send(JSON.stringify({
-                                op: 2,
-                                d: { subscribe_to_id: "685173086022402060" }
-                            }));
-                            heartbeatTimer = setInterval(function() {
-                                if (ws && ws.readyState === WebSocket.OPEN) {
-                                    ws.send(JSON.stringify({ op: 3 }));
-                                }
-                            }, payload.d.heartbeat_interval);
-                        } else if (payload.op === 0 && (payload.t === "INIT_STATE" || payload.t === "PRESENCE_UPDATE")) {
-                            reconnectAttempts = 0;
-                            renderPresence(payload.d);
-                        }
-                    };
-
-                    ws.onerror = function() {
-                        if (ws) {
-                            ws.close();
-                        }
-                    };
-
-                    ws.onclose = function() {
-                        clearHeartbeat();
-                        ws = null;
-                        if (!isUnloading) {
-                            var delay = Math.min(1000 * Math.pow(2, reconnectAttempts), 30000);
-                            reconnectAttempts++;
-                            reconnectTimer = setTimeout(connect, delay);
-                        }
-                    };
-                }
-
-                document.addEventListener("visibilitychange", function() {
-                    if (document.hidden) {
-                        stopTicker();
-                    } else {
-                        tickTimestamps(true);
-                        startTicker();
-                        if (!ws) {
-                            connect();
-                        }
-                    }
+                const dateFmt = new Intl.DateTimeFormat("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric"
                 });
 
-                window.addEventListener("pageshow", function(event) {
-                    if (event.persisted) {
-                        isUnloading = false;
-                        connect();
-                        tickTimestamps(true);
-                        startTicker();
-                    }
-                });
-
-                window.addEventListener("pagehide", function() {
-                    isUnloading = true;
-                    stopTicker();
-                    clearHeartbeat();
-                    clearReconnect();
-                    if (ws) {
-                        ws.close();
-                    }
-                });
-
-                connect();
-            })();
-          </script>
-          <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
-          <div class="interactions-chart"><canvas></canvas></div>
-          <script>
-            (function() {
-                var canvas = document.querySelector(".interactions-chart canvas");
-                if (!canvas || typeof Chart === "undefined") {
-                    return;
+                function addDateCell(tr, value) {
+                    const time = document.createElement("time");
+                    time.dateTime = value;
+                    time.textContent = dateFmt.format(new Date(value));
+                    tr.insertCell().append(time);
                 }
 
-                function cssVar(name) {
-                    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+                try {
+                    const res = await fetch("https://dhtzs.dev/api/activity?type=reports");
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const reports = await res.json();
+
+                    tbody.replaceChildren(...reports.map(function(report) {
+                        const tr = document.createElement("tr");
+
+                        tr.insertCell().textContent = report.weakness;
+
+                        const strong = document.createElement("strong");
+                        const rating = report.rating.toLowerCase();
+                        strong.className = `severity-${rating === "none" ? "info" : rating}`;
+                        strong.textContent = rating[0].toUpperCase() + rating.slice(1);
+                        tr.insertCell().append(strong);
+
+                        addDateCell(tr, report.created_at);
+                        addDateCell(tr, report.closed_at);
+
+                        return tr;
+                    }));
+                } catch (err) {
+                    console.error("Failed to load reports:", err);
+                    tbody.querySelector("td").textContent = "Unable to load reports right now.";
                 }
-
-                var compactNumber = new Intl.NumberFormat("en", {
-                    notation: "compact",
-                    maximumFractionDigits: 1
-                });
-
-                function applyChartTheme(chart) {
-                    var primary = cssVar("--primary");
-                    var border = cssVar("--border");
-                    chart.options.plugins.title.color = primary;
-                    chart.options.plugins.legend.labels.color = primary;
-                    chart.options.scales.x.ticks.color = primary;
-                    chart.options.scales.x.grid.color = border;
-                    chart.options.scales.y.ticks.color = primary;
-                    chart.options.scales.y.grid.color = border;
-                }
-
-                fetch("https://dhtzs.dev/api/activity?type=interactions").then(function(res) {
-                    if (!res.ok) {
-                        throw new Error(`HTTP ${res.status}`);
-                    }
-                    return res.json();
-                }).then(function(data) {
-                    var timeLabels = [];
-                    var ampm = ["AM", "PM"];
-                    for (var i = 0; i < 24; i++) {
-                        var hour = i % 12 || 12;
-                        var period = ampm[Math.floor(i / 12)];
-                        var hourLabel = hour < 10 ? `0${hour}` : `${hour}`;
-                        timeLabels.push(`${hourLabel}:00 ${period}`);
-                        timeLabels.push(`${hourLabel}:30 ${period}`);
-                    }
-
-                    Chart.defaults.font.family = getComputedStyle(document.body).getPropertyValue("font-family");
-
-                    var primary = cssVar("--primary");
-                    var border = cssVar("--border");
-
-                    var chart = new Chart(canvas.getContext("2d"), {
-                        type: "line",
-                        data: {
-                            labels: timeLabels,
-                            datasets: [
-                                { label: "Left clicks", data: data["left_clicks"] },
-                                { label: "Right clicks", data: data["right_clicks"] },
-                                { label: "Middle clicks", data: data["middle_clicks"] },
-                                { label: "Mouse distance", data: data["mouse_distance"] },
-                                { label: "Scroll distance", data: data["scroll_distance"] },
-                                { label: "Keypresses", data: data["key_presses"] }
-                            ]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            elements: {
-                                point: {
-                                    radius: 0
-                                },
-                                line: {
-                                    fill: false,
-                                    tension: 0.1,
-                                    borderWidth: 2
-                                }
-                            },
-                            plugins: {
-                                title: {
-                                    display: true,
-                                    text: `Last chart update: ${new Date(new Date(data["last_upload"]).getTime() + 30 * 60 * 1000).toUTCString()}`,
-                                    color: primary,
-                                    position: "bottom",
-                                    align: "center",
-                                    font: {
-                                        weight: "normal"
-                                    }
-                                },
-                                legend: {
-                                    display: true,
-                                    position: "bottom",
-                                    labels: {
-                                        color: primary
-                                    }
-                                },
-                                tooltip: {
-                                    mode: "index",
-                                    intersect: false,
-                                    callbacks: {
-                                        label: function(context) {
-                                            var label = context.dataset.label || "";
-                                            var value = context.raw;
-                                            if (label === "Mouse distance" || label === "Scroll distance") {
-                                                return `${label}: ${Math.round(value).toLocaleString()} m`;
-                                            }
-                                            return `${label}: ${Number(value).toLocaleString()}`;
-                                        }
-                                    }
-                                }
-                            },
-                            scales: {
-                                x: {
-                                    ticks: {
-                                        maxTicksLimit: 9,
-                                        color: primary
-                                    },
-                                    grid: {
-                                        drawOnChartArea: true,
-                                        color: border
-                                    }
-                                },
-                                y: {
-                                    beginAtZero: true,
-                                    ticks: {
-                                        callback: function(value) {
-                                            return compactNumber.format(value);
-                                        },
-                                        color: primary
-                                    },
-                                    grid: {
-                                        drawOnChartArea: true,
-                                        color: border
-                                    }
-                                }
-                            }
-                        }
-                    });
-
-                    new MutationObserver(function() {
-                        applyChartTheme(chart);
-                        chart.update("none");
-                    }).observe(document.documentElement, {
-                        attributes: true,
-                        attributeFilter: ["data-theme"]
-                    });
-                }).catch(function(err) {
-                    console.error("Failed to load interactions chart:", err);
-                });
             })();
           </script>
         </div>
@@ -791,6 +705,10 @@
               e.preventDefault();
               var id = this.getAttribute("href").substr(1);
               const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+              if (!target) {
+                  return;
+              }
+              e.preventDefault();
               if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
                   target.scrollIntoView({
                       behavior: "smooth"

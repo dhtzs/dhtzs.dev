@@ -1,108 +1,89 @@
-export async function onRequest(context) {
-
-    const param_type = (new URL(context.request.url).searchParams.get("type") || "").toLowerCase().trim();
-
-    if (param_type == "interactions") {
-
-        const headers = new Headers({
-            "User-Agent": "CloudflareWorker/1.0"
-        });
-
-        try {
-            let response = await fetch(`https://api.github.com/gists/${context.env.GIST_ID}`, {
-                method: "GET",
-                headers: headers
-            });
-            if (!response.ok) {
-                console.error(`Error fetching data from API: ${response.status} ${response.statusText}`);
-                return new Response("Error fetching data from API", { status: 500 });
-            }
-
-            response = await response.json();
-            if (!response.files || !response.files["activity.log"]) {
-                console.error("Error fetching data from API");
-                return new Response("Error fetching data from API", { status: 400 });
-            }
-
-            return new Response(response.files["activity.log"].content, {
-                headers: {
-                    "Content-Type": "application/json",
-                    "Cache-Control": "public, max-age=1800"
-                }
-            });
-        } catch(e) {
-            console.error(e.message);
-            return new Response(`Error: ${e.message}`, { status: 500 });
+function jsonResponse(data, status = 200, headers = {}) {
+    return new Response(JSON.stringify(data), {
+        status,
+        headers: {
+            "Content-Type": "application/json",
+            ...headers
         }
+    });
+}
 
-    } else if (param_type == "reports") {
-
-        const param_platform = (new URL(context.request.url).searchParams.get("platform") || "").toLowerCase().trim();
-        const param_maxResults = Math.abs(parseInt(new URL(context.request.url).searchParams.get("max"))) || Number.MAX_SAFE_INTEGER;
-
-        if (param_platform == "hackerone") {
-
-            const headers = new Headers({
-                "User-Agent": "CloudflareWorker/1.0",
-                "Authorization": "Basic " + btoa("dhtzs:" + context.env.HACKERONE_API_KEY),
-                "Accept": "application/json"
-            });
-
-            let reports = [];
-            let page_size = 100;
-            let page_number = 1;
-
-            while (reports.length < param_maxResults) {
-                try {
-                    let response = await fetch(`https://api.hackerone.com/v1/hackers/me/reports?page[size]=${page_size}&page[number]=${page_number}`, {
-                        method: "GET",
-                        headers: headers
-                    });
-                    if (!response.ok) {
-                        console.error(`Error fetching data from API: ${response.status} ${response.statusText}`);
-                        return new Response("Error fetching data from API", { status: 500 });
-                    }
-                    response = await response.json();
-                    if (!response.data || !Array.isArray(response.data))
-                        break;
-
-                    reports.push(...response.data.filter(report => report.attributes.state == "resolved"));
-
-                    if (!response.links || !response.links.next)
-                        break;
-                    page_number++;
-                } catch(e) {
-                    console.error(e.message);
-                    return new Response(`Error: ${e.message}`, { status: 500 });
-                }
-            }
-
-            reports = reports.slice(0, param_maxResults).map(report => {
-                return Object.fromEntries(Object.entries({
-                    bounty_awarded_at: report.attributes.bounty_awarded_at,
-                    closed_at: report.attributes.closed_at,
-                    created_at: report.attributes.created_at,
-                    disclosed_at: report.attributes.disclosed_at,
-                    rating: report.relationships.severity.data.attributes.rating,
-                    weakness: report.relationships.weakness.data.attributes.name
-                }).filter(([, value]) => value !== null))
-            });
-
-            return new Response(JSON.stringify(reports), {
-                headers: {
-                    "Content-Type": "application/json",
-                    "Cache-Control": "public, max-age=86400"
-                }
-            });
-
-        } else return new Response(JSON.stringify({}), {
-            headers: { "Content-Type": "application/json" },
-            status: 400
-        });
-
-    } else return new Response(JSON.stringify({}), {
-        headers: { "Content-Type": "application/json" },
-        status: 400
+async function fetchHackerOneReports(apiKey) {
+    const response = await fetch("https://api.hackerone.com/v1/hackers/me/reports?filter[state][]=resolved&sort=-created_at&page[size]=5", {
+        method: "GET",
+        headers: {
+            "User-Agent": "CloudflareWorker/1.0",
+            "Authorization": "Basic " + btoa(`dhtzs:${apiKey}`),
+            "Accept": "application/json"
+        }
     });
 
+    if (!response.ok) {
+        throw new Error(`Upstream API responded with ${response.status} ${response.statusText}`);
+    }
+
+    const payload = await response.json();
+    if (!Array.isArray(payload?.data)) {
+        return [];
+    }
+
+    return payload.data.map(report =>
+        Object.fromEntries(
+            Object.entries({
+                closed_at: report.attributes?.closed_at,
+                created_at: report.attributes?.created_at,
+                rating: report.relationships?.severity?.data?.attributes?.rating,
+                weakness: report.relationships?.weakness?.data?.attributes?.name
+            }).filter(([, value]) => value != null)
+        )
+    );
+}
+
+export async function onRequest(context) {
+    if (context.request.method !== "GET") {
+        return jsonResponse({ error: "Method Not Allowed" }, 405, { "Allow": "GET" });
+    }
+
+    const url = new URL(context.request.url);
+    const type = url.searchParams.get("type")?.trim().toLowerCase() ?? "";
+    if (type !== "reports") {
+        return jsonResponse({ error: "Invalid or missing type parameter" }, 400);
+    }
+
+    const cacheUrl = new URL(url.pathname, url.origin);
+    cacheUrl.searchParams.set("type", type);
+
+    const cache = typeof caches !== "undefined" ? caches.default : null;
+    const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
+
+    if (cache) {
+        const cachedResponse = await cache.match(cacheKey);
+        if (cachedResponse) {
+            return cachedResponse;
+        }
+    }
+
+    if (!context.env?.HACKERONE_API_KEY) {
+        console.error("Missing HACKERONE_API_KEY environment variable");
+        return jsonResponse({ error: "Server configuration error" }, 500);
+    }
+
+    try {
+        const reports = await fetchHackerOneReports(context.env.HACKERONE_API_KEY);
+        const response = jsonResponse(reports, 200, { "Cache-Control": "public, max-age=86400" });
+
+        if (cache) {
+            const cacheWrite = cache.put(cacheKey, response.clone());
+            if (typeof context.waitUntil === "function") {
+                context.waitUntil(cacheWrite);
+            } else {
+                await cacheWrite;
+            }
+        }
+
+        return response;
+    } catch (e) {
+        console.error("Error fetching HackerOne reports:", e);
+        return jsonResponse({ error: "Error fetching data from API" }, 500);
+    }
 }
